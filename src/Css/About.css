@@ -1,5 +1,5 @@
 /* About Section */
-.about-wrapper {
+.ad-about-wrapper {
   background-color: rgba(255, 255, 255, 0.092);
   
   padding: 40px;
@@ -12,7 +12,7 @@
 
 
 
- .about-wrapper {
+ .ad-about-wrapper {
   /* 1. Ultra-Clear Jelly Base */
   /* A very faint gradient keeps the center clear for reading long text */
   background: linear-gradient(
@@ -53,7 +53,7 @@
 
 /* --- THE AMBIENT CRYSTAL SHIMMER --- */
 /* A very slow, wide sweep that makes the large About card look like real glass */
-.about-wrapper::after {
+.ad-about-wrapper::after {
   content: "";
   position: absolute;
   top: -100%;
@@ -68,59 +68,59 @@
   );
   transform: rotate(30deg);
   pointer-events: none;
-  animation: aboutCrystalSweep 20s infinite ease-in-out;
+  
 }
 
-@keyframes aboutCrystalSweep {
+@keyframes ad-aboutCrystalSweep {
   0% { left: -150%; opacity: 0; }
   10% { opacity: 1; }
   35% { left: 150%; opacity: 0; }
   100% { left: 150%; opacity: 0; }
 }
 
-.about-section {
+.ad-about-section {
   min-height: 100vh;
   padding: 90px 0 60px;
   background-color: #282c34;
   color: #f8f9fa;
 }
-.about-section h2,h4 {
+.ad-about-section h2, h4 {
   color: rgb(13, 202, 240);
 }
-.section-divider {
+.ad-section-divider {
   width: 60px;
   height: 4px;
   background-color:rgb(13, 202, 240);
   border-radius: 5px;
   margin: 0 auto;
 }
-.about-section .text-muted {
+.ad-about-section .text-muted {
   color: #adb5bd !important;
 }
-.about-section p {
+.ad-about-section p {
   color: #f8f9fa;
   line-height: 1.6;
 }
-.about-section {
+.ad-about-section {
   min-height: 100vh;
   padding-top: 90px;
   padding-bottom: 60px;
   background-color: #000000 !important;;
   color: #f8f9fa;
 }
-.section-divider {
+.ad-section-divider {
   width: 60px;
   height: 4px;
   background-color: rgb(13, 202, 240);
   border-radius: 5px;
   margin: 0 auto;
 }
-.timeline {
+.ad-timeline {
   position: relative;
   width: 100%;
   padding: 20px 0;
 }
-.timeline::before {
+.ad-timeline::before {
   content: '';
   position: absolute;
   top: 0;
@@ -131,25 +131,25 @@
   transform: translateX(-50%);
   z-index: 0;
 }
-.timeline-item {
+.ad-timeline-item {
   position: relative;
   width: 50%;
   padding: 50px 40px;
   box-sizing: border-box;
 }
-.timeline-item.left {
+.ad-timeline-item.ad-left {
   left: 0;
   text-align: right;
 }
-.timeline-item.right {
+.ad-timeline-item.ad-right {
   left: 50%;
   text-align: left;
 }
-.timeline {
+.ad-timeline {
   position: relative;
   padding: 20px 0;
 }
-.timeline::before {
+.ad-timeline::before {
   content: '';
   position: absolute;
   top: 0;
@@ -159,16 +159,16 @@
   background-color: rgb(13, 202, 240);
   transform: translateX(-50%);
 }
-.timeline-item {
+.ad-timeline-item {
   position: relative;
   width: 50%;
   padding: 20px;
 }
-.timeline-item.left {
+.ad-timeline-item.ad-left {
   left: 0;
   text-align: right;
 }
-.timeline-item.right {
+.ad-timeline-item.ad-right {
   left: 50%;
   text-align: left;
 }
@@ -179,7 +179,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
 } */
- .timeline-card {
+ .ad-timeline-card {
   position: relative;
   /* Glassmorphism Effect */
   background: rgba(44, 47, 54, 0.6); 
@@ -197,7 +197,7 @@
 }
 
 /* The Animated "Accent Light" on the side */
-.timeline-card::before {
+.ad-timeline-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -209,7 +209,7 @@
 }
 
 /* Hover Interaction */
-.timeline-card:hover {
+.ad-timeline-card:hover {
   transform: translateY(-8px) scale(1.02);
   background: rgba(44, 47, 54, 0.8);
   border-color: rgba(13, 202, 240, 0.4);
@@ -217,7 +217,7 @@
               0 0 20px rgba(13, 202, 240, 0.1);
 }
  
-.timeline-icon {
+.ad-timeline-icon {
   position: absolute;
   top: 50%;
   left: 0%;
@@ -232,7 +232,7 @@
   justify-content: center;
   z-index: 2;
 }
-.timeline-icons {
+.ad-timeline-icons {
   position: absolute;
   top: 50%;
   right: -8%;
@@ -247,13 +247,13 @@
   justify-content: center;
   z-index: 2;
 }
-.timeline-icon img {
+.ad-timeline-icon img {
   width: 30px;
   height: 30px;
   object-fit: cover;
   border-radius: 50%;
 }
-.timeline-icons img {
+.ad-timeline-icons img {
   width: 30px;
   height: 30px;
   object-fit: cover;
@@ -261,25 +261,24 @@
 }
 
 @media (max-width: 768px) {
-  .timeline::before {
+  .ad-timeline::before {
     left: 20px;
   }
 
-  .timeline-item {
+  .ad-timeline-item {
     width: 100%;
     padding-left: 60px;
     text-align: left !important;
     left: 0 !important;
   }
-  .timeline-icon,
-  .timeline-icons {
+  .ad-timeline-icon, .ad-timeline-icons {
     left: 20px !important;
     right: auto !important;
     top: 20px;
     transform: translateY(0);
   }
 
-  .timeline-card {
+  .ad-timeline-card {
     margin-top: 20px;
   }
 }
@@ -288,7 +287,7 @@
 /* Day Mode CSS for body.light-mode */
 
 /* Global Section Styles */
-body.light-mode .about-section {
+.ad-light .ad-about-section {
   /* White/Light background for the body/section */
   background-color: #fafafa !important;
   /* Dark text color */
@@ -296,7 +295,7 @@ body.light-mode .about-section {
 }
 
 /* About Wrapper/Card Look */
-body.light-mode .about-wrapper {
+.ad-light .ad-about-wrapper {
   /* Subtle light background for the card */
   background-color: rgba(0, 0, 0, 0.03);
   /* Darker, more visible shadow for light mode */
@@ -304,28 +303,27 @@ body.light-mode .about-wrapper {
 }
 
 /* Headings and Main Accent Colors */
-body.light-mode .about-section h2,
-body.light-mode .about-section h4 { /* Assuming H4 is used for "I'm Allen Darson C" */
+.ad-light .ad-about-section h2, .ad-light .ad-about-section h4 { /* Assuming H4 is used for "I'm Allen Darson C" */
   color: #0d6efd;
 }
 
 /* Divider Color */
-body.light-mode .section-divider {
+.ad-light .ad-section-divider {
   background-color:  #0d6efd;
 }
 
 /* Text Colors */
-body.light-mode .about-section .text-muted {
+.ad-light .ad-about-section .text-muted {
   /* Standard muted color for light mode */
   color: #6c757d !important;
 }
-body.light-mode .about-section p {
+.ad-light .ad-about-section p {
   /* Dark text color for paragraphs */
   color: #212529;
 }
 
 /* Timeline Styles */
-body.light-mode .timeline::before {
+.ad-light .ad-timeline::before {
   /* Timeline vertical line color */
   background-color:  #0d6efd;
 }
@@ -338,44 +336,43 @@ body.light-mode .timeline::before {
   border: 1px solid rgba(0, 0, 0, 0.1);
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
 } */
- body.light-mode .timeline-card {
+ .ad-light .ad-timeline-card {
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(0, 0, 0, 0.05);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
 
-body.light-mode .timeline-card:hover {
+.ad-light .ad-timeline-card:hover {
   background: rgba(255, 255, 255, 0.9);
   border-color: rgba(13, 110, 253, 0.3);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
 }
 
 /* Text adjustments for readability */
-.timeline-card h3 {
+.ad-timeline-card h3 {
   font-weight: 700;
   margin-bottom: 10px;
   color: #fafafa;
 }
 
-body.light-mode .timeline-card h3 {
+.ad-light .ad-timeline-card h3 {
   color: #212529;
 }
 
-.timeline-card p {
+.ad-timeline-card p {
   font-weight: 400; /* As we discussed, 400 is the best for reading */
   font-size: 0.95rem;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.7);
 }
 
-body.light-mode .timeline-card p {
+.ad-light .ad-timeline-card p {
   color: #495057;
 }
 
 /* Timeline Icons/Dots */
-body.light-mode .timeline-icon,
-body.light-mode .timeline-icons {
+.ad-light .ad-timeline-icon, .ad-light .ad-timeline-icons {
  
   background-color: #fafafa;
  
@@ -384,7 +381,7 @@ body.light-mode .timeline-icons {
  /* Light Mode Polish */
 
 
-body.light-mode .fw-bold {
+.ad-light .fw-bold {
   color:#0d6efd !important;
 }
 /**************************************************************************/

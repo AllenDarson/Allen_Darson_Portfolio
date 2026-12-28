@@ -1,3 +1,4 @@
+import { Card, Container } from 'react-bootstrap';
 import React, { useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -8,7 +9,8 @@ import { motion } from 'framer-motion';
 
 // Swiper Imports
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination } from 'swiper/modules';
+import { Navigation, Pagination, EffectCoverflow } from 'swiper/modules';
+import 'swiper/css/effect-coverflow';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -32,7 +34,7 @@ const Projects = () => {
       y: 0,
       transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1] }
     }
-  };
+  }; 
 
   // Data array to make the code cleaner
   const projectData = [
@@ -78,12 +80,12 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="py-5 projects-section">
-      <div className="container">
-        <div className="about-wrapper">
+    <section id="projects" className="py-5 ad-projects-section">
+      <Container >
+        <div className="ad-about-wrapper">
           <div style={{ overflow: 'hidden', padding: '15px 0' }}>
             <motion.h2
-              className="projects-section-title fw-bold display-4 text-center"
+              className="ad-projects-section-title fw-bold display-4 text-center"
               variants={containerVars}
               initial="initial"
               whileInView="animate"
@@ -97,72 +99,77 @@ const Projects = () => {
               ))}
             </motion.h2>
           </div>
-          <div className="underline mx-auto mb-5"></div>
+          <div className="ad-underline mx-auto mb-5"></div>
 
           {/* --- CAROUSEL START --- */}
-          <div className="project-carousel-container">
+          <div className="ad-project-carousel-container">
             <Swiper
-              modules={[Navigation, Pagination]}
+              modules={[Navigation, Pagination, EffectCoverflow]}
+              effect="coverflow"
+              centeredSlides
+              grabCursor
+              speed={700}
+              coverflowEffect={{ rotate: 32, depth: 180, stretch: 0, modifier: 1, slideShadows: false }}
               spaceBetween={30}
-              slidesPerView={3}      /* Shows 3 projects at a time */
+              initialSlide={1}
               slidesPerGroup={1}     /* Moves 1 project at a time */
-              loop={true}
+              rewind
               navigation={{
-                nextEl: '.video-next',
-                prevEl: '.video-prev',
+                nextEl: '.ad-video-next',
+                prevEl: '.ad-video-prev',
               }}
               pagination={{
-                el: '.video-pagination',
+                el: '.ad-video-pagination',
                 clickable: true,
                 bulletClass: 'swiper-pagination-bullet',
                 bulletActiveClass: 'swiper-pagination-bullet-active',
               }}
               breakpoints={{
                 // Responsive breakpoints
-                320: { slidesPerView: 1 },
-                768: { slidesPerView: 2 },
-                1024: { slidesPerView: 3 },
+                320: { slidesPerView: 1.15 },
+                768: { slidesPerView: 1.8 },
+                1024: { slidesPerView: 2.3 },
               }}
               className="mySwiper"
             >
               {projectData.map((item, index) => (
                 <SwiperSlide key={index}>
-                  <div className="card project-card shadow-sm h-100 w-100">
-                    <img src={item.img} className="card-img-top" alt={item.title} />
-                    <div className="card-body d-flex flex-column">
-                      <h4 className="card-title">{item.title}</h4>
-                      <p className="card-text">{item.desc}</p>
+                  <Card className="ad-project-card shadow-sm h-100 w-100">
+                    <Card.Img variant="top" src={item.img} alt={item.title} />
+                    <Card.Body className="d-flex flex-column">
+                      <Card.Title as="h4">{item.title}</Card.Title>
+                      <Card.Text>{item.desc}</Card.Text>
 
-                      <div className="text-center mt-auto custom-button-group">
-                        <a href={item.github} target="_blank" rel="noopener noreferrer" className="animated-button github-btn">
-                          <div className="svg-wrapper-1">
-                            <div className="svg-wrapper">
-                              <FaGithub size={18} className="icon" />
+                      <div className="text-center mt-auto ad-custom-button-group">
+                        <a href={item.github} target="_blank" rel="noopener noreferrer" className="ad-animated-button ad-github-btn">
+                          <div className="ad-svg-wrapper-1">
+                            <div className="ad-svg-wrapper">
+                              <FaGithub size={18} className="ad-icon" />
                             </div>
                           </div>
                           <span>GitHub</span>
                         </a>
 
-                        <a href={item.live} target="_blank" rel="noopener noreferrer" className="animated-button demo-btn">
-                          <div className="svg-wrapper-1">
-                            <div className="svg-wrapper">
-                              <FaExternalLinkAlt size={18} className="icon" />
+                        <a href={item.live} target="_blank" rel="noopener noreferrer" className="ad-animated-button ad-demo-btn">
+                          <div className="ad-svg-wrapper-1">
+                            <div className="ad-svg-wrapper">
+                              <FaExternalLinkAlt size={18} className="ad-icon" />
                             </div>
                           </div>
                           <span>Live Demo</span>
                         </a>
                       </div>
-                    </div>
-                  </div>
+                    </Card.Body>
+                  </Card>
                 </SwiperSlide>
               ))}
             </Swiper>
 
             {/* Video-Style Navigation Controls */}
-            <div className="video-controls-wrapper">
-              <div className="video-prev"><FaChevronLeft /></div>
-              <div className="video-pagination"></div>
-              <div className="video-next"><FaChevronRight /></div>
+            <div className="ad-video-controls-wrapper">
+              <div className="ad-video-prev"><FaChevronLeft /></div>
+              <div className="ad-video-pagination"></div>
+              <div className="ad-video-next"><FaChevronRight /></div>
             </div>
           </div>
           {/* --- CAROUSEL END --- */}
@@ -172,21 +179,21 @@ const Projects = () => {
           <div className="text-center mt-5">
             <a
               href="https://github.com/AllenDarson/Allen_Darson_Portfolio"
-              className="githubs-btn"
+              className="ad-githubs-btn"
               target="_blank"
               rel="noreferrer"
             >
-              <span className="shimmer"></span>
-              <span className="liquid"></span>
-              <span className="btn-content">
-                <span className="icon-float">🔍</span>
-                <span className="btn-text">Explore My Full Lab on GitHub</span>
+              <span className="ad-shimmer"></span>
+              <span className="ad-liquid"></span>
+              <span className="ad-btn-content">
+                <span className="ad-icon-float">🔍</span>
+                <span className="ad-btn-text">Explore My Full Lab on GitHub</span>
               </span>
             </a>
           </div>
 
         </div>
-      </div>
+      </Container>
     </section>
   );
 };

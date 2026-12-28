@@ -1,9 +1,9 @@
 /* Projects Section Background */
-.projects-section {
+.ad-projects-section {
   background-color: #000000 ;
   color: #adb5bd;
 }
-.projects-section-title {
+.ad-projects-section-title {
   color: #0d6efd;
 }
 /* Project Cards */
@@ -19,7 +19,7 @@
   flex-direction: column;
   justify-content: space-between;
 } */
-.project-card {
+.ad-project-card {
   /* 1. Clear Jelly Base - Deep Translucency */
   background: linear-gradient(
     165deg, 
@@ -64,7 +64,7 @@
 
 /* --- THE CRYSTAL SHIMMER (Slow Static Ambient Light) --- */
 /* This very slow sweep makes the project card look like high-end hardware */
-.project-card::after {
+.ad-project-card::after {
   content: "";
   position: absolute;
   top: -100%;
@@ -79,10 +79,10 @@
   );
   transform: rotate(30deg);
   pointer-events: none;
-  animation: projectCrystalSweep 18s infinite ease-in-out;
+  
 }
 
-@keyframes projectCrystalSweep {
+@keyframes ad-projectCrystalSweep {
   0% { left: -150%; opacity: 0; }
   5% { opacity: 1; }
   25% { left: 150%; opacity: 0; }
@@ -90,7 +90,7 @@
 }
 
 /* Ensure images inside the card inherit a slight glass feel */
-.project-card img {
+.ad-project-card img {
   border-radius: 16px;
   margin: 10px;
   opacity: 0.9;
@@ -98,7 +98,7 @@
 }
 
 /* Hover Effect */
-.project-card:hover {
+.ad-project-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 8px 24px rgba(13, 110, 253, 0.3);
   /* Blue glow like home theme */
@@ -115,7 +115,7 @@
 
 
 /* Image Styling */
-.project-card .card-img-top {
+.ad-project-card .card-img-top {
   border-top-left-radius: 12px;
   border-top-right-radius: 12px;
   object-fit: cover;
@@ -123,19 +123,19 @@
 }
 
 /* Button */
-.project-card .btn {
+.ad-project-card .btn {
   margin-top: 10px;
 }
 /* Responsive Title & Text */
-.project-card .card-title {
+.ad-project-card .card-title {
   font-weight: 600;
   font-size: 1.25rem;
 }
-.project-card .card-text {
+.ad-project-card .card-text {
   color: #dee2e6;
   /* Lighter text for readability */
 }
-.underline {
+.ad-underline {
   width: 60px;
   height: 4px;
   background-color:  #0d6efd;
@@ -144,12 +144,12 @@
 /*button*/
 /* Container for spacing the two buttons */
 /* Container for spacing the two buttons */
-.custom-button-group a:not(:last-child) {
+.ad-custom-button-group a:not(:last-child) {
     margin-right: 10px; /* Reduced spacing */
 }
 
 /* Base button styling (Applies to both) */
-.animated-button {
+.ad-animated-button {
   font-family: inherit;
   /* REDUCED FONT SIZE */
   font-size: 14px; 
@@ -170,21 +170,21 @@
 }
 
 /* GitHub Button Color - Uses your accent color for pop */
-.github-btn {
+.ad-github-btn {
     background: rgb(13, 202, 240);
     color: #212121; 
     fill: #212121;
     font-weight: 700;
 }
 /* Live Demo Button Color - Uses a dark, professional color */
-.demo-btn {
+.ad-demo-btn {
     background: #212121; 
     color: white;
     fill: rgb(155, 153, 153);
 }
 
 /* Span (Text) Styling */
-.animated-button span {
+.ad-animated-button span {
   display: block;
   /* Reduced margin to keep elements closer */
   margin-left: 0.2em; 
@@ -192,47 +192,47 @@
 }
 
 /* SVG/Icon Wrapper */
-.animated-button .svg-wrapper-1 {
+.ad-animated-button .ad-svg-wrapper-1 {
     display: flex;
     align-items: center;
     justify-content: center;
 }
-.animated-button .svg-wrapper {
+.ad-animated-button .ad-svg-wrapper {
   display: flex;
   transform-origin: center center;
   transition: transform 0.3s ease-in-out;
 }
 
 /* Icon (React Icon) Styling */
-.animated-button .icon {
+.ad-animated-button .ad-icon {
     display: block;
     transition: transform 0.3s ease-in-out;
 }
 
 /* --- Hover Effects --- */
-.animated-button:hover {
+.ad-animated-button:hover {
   background: #000; 
   color: #fff !important;
 }
 
-.animated-button:hover .svg-wrapper {
+.ad-animated-button:hover .ad-svg-wrapper {
   /* Slightly less scaling */
   transform: scale(1.2); 
   transition: 0.5s linear;
 }
 
-.animated-button:hover .icon {
+.ad-animated-button:hover .ad-icon {
   /* Adjusted translateX to match the smaller button size */
   transform: translateX(0.6em) scale(1.1); 
   fill: #fff; 
 }
 
-.animated-button:hover span {
+.ad-animated-button:hover span {
   opacity: 0;
   transition: 0.5s linear;
 }
 
-.animated-button:active {
+.ad-animated-button:active {
   transform: scale(0.95);
 }
 
@@ -242,7 +242,7 @@
   color: #fff !important;
   fill: #fff;
 } */
- .githubs-btn {
+ .ad-githubs-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -270,7 +270,7 @@
 }
 
 /* --- THE INTERNAL LIQUID --- */
-.githubs-btn .liquid {
+.ad-githubs-btn .ad-liquid {
   position: absolute;
   top: 100%;
   left: 0;
@@ -284,14 +284,14 @@
 }
 
 /* --- THE FLOATING ICON --- */
-.icon-float {
+.ad-icon-float {
   display: inline-block;
   font-size: 1.2rem;
   transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 /* --- HOVER PHYSICS --- */
-.githubs-btn:hover {
+.ad-githubs-btn:hover {
   transform: translateY(-10px);
   border-color: rgba(13, 202, 240, 0.5);
   box-shadow: 
@@ -299,19 +299,19 @@
     0 0 20px rgba(13, 202, 240, 0.2);
 }
 
-.githubs-btn:hover .liquid {
+.ad-githubs-btn:hover .ad-liquid {
   top: 0;
   border-radius: 0;
 }
 
-.githubs-btn:hover .icon-float {
+.ad-githubs-btn:hover .ad-icon-float {
   /* Magnifying glass "jumps" and then starts bobbing */
   transform: scale(1.4) rotate(-15deg);
-  animation: iconBob 2s infinite ease-in-out 0.6s;
+  animation: ad-iconBob 2s infinite ease-in-out 0.6s;
 }
 
 /* --- CRYSTAL SHIMMER --- */
-.githubs-btn .shimmer {
+.ad-githubs-btn .ad-shimmer {
   position: absolute;
   top: 0;
   left: -100%;
@@ -326,23 +326,23 @@
   transition: 0.6s;
 }
 
-.githubs-btn:hover .shimmer {
+.ad-githubs-btn:hover .ad-shimmer {
   left: 100%;
 }
 
 /* --- ANIMATIONS --- */
-@keyframes iconBob {
+@keyframes ad-iconBob {
   0%, 100% { transform: scale(1.4) rotate(-15deg) translateY(0); }
   50% { transform: scale(1.4) rotate(-5deg) translateY(-5px); }
 }
 
 /* --- THE CLICK SQUISH --- */
-.githubs-btn:active {
+.ad-githubs-btn:active {
   transform: translateY(-2px) scale(0.95);
   transition: 0.1s;
 }
 
-.btn-content {
+.ad-btn-content {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -352,7 +352,7 @@
 
 
 /* Night Mode (Default) - Black Body Background */
-:root {
+.ad-page {
   --main-color: rgb(13, 202, 240); /* Cyan */
   --final-text-color: #000;         /* Black text on Cyan swipe */
  
@@ -360,7 +360,7 @@
 }
 
 /* Day Mode Override - White Body Background */
-body.light-mode {
+.ad-light .ad-body {
   --main-color: #0d6efd;           /* Blue */
   --final-text-color:#fafafa;         /* White text on Blue swipe */
   --text-transition-delay: 1s;
@@ -368,7 +368,7 @@ body.light-mode {
 
 /* --- Base Button Styles --- */
 
-.githubs-btn {
+.ad-githubs-btn {
   
   color: var(--main-color);
   text-transform: uppercase;
@@ -387,7 +387,7 @@ body.light-mode {
 }
 
 /* The wrapper for the text content */
-.btn-text {
+.ad-btn-text {
   /* Inherit initial color from .github-btn */
   color: inherit; 
   /* Add transition to color property and use the custom delay */
@@ -396,7 +396,7 @@ body.light-mode {
 
 /* --- Hover Effect --- */
 
-.githubs-btn:hover .btn-text {
+.ad-githubs-btn:hover .ad-btn-text {
   
   color: var(--final-text-color);
   transition: color 0.1s ease-in var(--text-transition-delay);
@@ -404,7 +404,7 @@ body.light-mode {
 
 /* --- Background Swipe Effect (Stays the same) --- */
 
-.githubs-btn::before {
+.ad-githubs-btn::before {
   content: "";
   position: absolute;
   height: 100%;
@@ -418,46 +418,46 @@ body.light-mode {
   transition: all 1s;
 }
 
-.githubs-btn:hover::before {
+.ad-githubs-btn:hover::before {
   width: 160%;
 }
 /* ... rest of the CSS remains the same ... */
 /*************************************************************************************************************************/
 /*light mode*/
-body.light-mode .github-btn {
+.ad-light .ad-github-btn {
     background: rgb(13, 202, 240); 
     color: #212121;
     fill: #212121;
 }
 
-body.light-mode .demo-btn {
+.ad-light .ad-demo-btn {
     background: #0d6efd; 
     color: #fafafa;
     fill: #fafafa;
 }
 
-body.light-mode .github-btn:hover {
+.ad-light .ad-github-btn:hover {
     background: #0aacee; 
     color: #fafafa !important;
     fill: #fafafa;
 }
 
-body.light-mode .demo-btn:hover {
+.ad-light .ad-demo-btn:hover {
     background: #0b5ed7; 
     color: #fafafa!important;
     fill: #fafafa;
 }
-body.light-mode .animated-button:hover .icon {
+.ad-light .ad-animated-button:hover .ad-icon {
     fill: #fafafa;
 }
 
-body.light-mode .github-btn {
+.ad-light .ad-github-btn {
     background: rgb(13, 202, 240); 
     color: #212121;
     fill: #212121;
 }
 
-body.light-mode .demo-btn {
+.ad-light .ad-demo-btn {
     background: #0d6efd; 
     color: #fafafa;
     fill: #fafafa;
@@ -471,7 +471,7 @@ body.light-mode .demo-btn {
     fill: #fff;
 } */
  /* --- LIGHT MODE ADAPTATION --- */
-body.light-mode .githubs-btn {
+.ad-light .ad-githubs-btn {
   /* Frosted Acrylic Look */
   background: rgba(0, 0, 0, 0.04);
   backdrop-filter: blur(15px) saturate(160%);
@@ -487,7 +487,7 @@ body.light-mode .githubs-btn {
     inset 0 0 10px rgba(0, 0, 0, 0.02);
 }
 
-body.light-mode .githubs-btn:hover {
+.ad-light .ad-githubs-btn:hover {
   color: #fafafa !important; /* Text turns white when liquid fills up */
   border-color: #0aacee;
   box-shadow: 
@@ -496,12 +496,12 @@ body.light-mode .githubs-btn:hover {
 }
 
 /* Ensure the liquid fill stays vibrant in light mode */
-body.light-mode .githubs-btn .liquid {
+.ad-light .ad-githubs-btn .ad-liquid {
   background: linear-gradient(45deg, #0aacee, #007bff);
 }
 
 /* Adjust the shimmer to be more visible on light backgrounds */
-body.light-mode .githubs-btn .shimmer {
+.ad-light .ad-githubs-btn .ad-shimmer {
   background: linear-gradient(
     90deg,
     transparent,
@@ -510,91 +510,91 @@ body.light-mode .githubs-btn .shimmer {
   );
 }
 
-body.light-mode .demo-btn:hover {
+.ad-light .ad-demo-btn:hover {
     background: #0b5ed7; 
     color: #fafafa !important;
     fill: #fafafa;
 }
-body.light-mode .animated-button:hover .icon {
+.ad-light .ad-animated-button:hover .ad-icon {
     fill: #fafafa;
 }
 /* --- Light Mode Adaptations --- */
 
 /* Adapt the button colors for light mode */
-body.light-mode .github-btn {
+.ad-light .ad-github-btn {
     background: rgb(13, 202, 240); /* Keep accent color */
     color: #212121;
     fill: #212121;
 }
 
-body.light-mode .demo-btn {
+.ad-light .ad-demo-btn {
     background: #0d6efd; /* Use the Primary Blue for the second button */
     color: #fafafa;
     fill: #fafafa;
 }
 
-body.light-mode .github-btn:hover {
+.ad-light .ad-github-btn:hover {
     background: #0aacee; /* Darker Cyan */
     color: #fafafa !important;
     fill: #fafafa;
 }
 
-body.light-mode .demo-btn:hover {
+.ad-light .ad-demo-btn:hover {
     background: #0b5ed7; /* Darker Blue */
     color: #fafafa!important;
     fill: #fafafa;
 }
 /* Ensure the icon fill on hover for ALL light mode buttons is white */
-body.light-mode .animated-button:hover .icon {
+.ad-light .ad-animated-button:hover .ad-icon {
     fill: #fafafa;
 }
 /*****************************************************************************************************************/
 /*  Light Mode Projects Section */
-body.light-mode .projects-section {
+.ad-light .ad-projects-section {
   background-color: #fafafa;
   color: #212529;
 }
 
-body.light-mode .projects-section-title {
+.ad-light .ad-projects-section-title {
   color: #0d6efd;
 }
 
-body.light-mode .project-card {
+.ad-light .ad-project-card {
   background-color: #fafafa;
   color: #212529;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
 }
 
-body.light-mode .project-card:hover {
+.ad-light .ad-project-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 8px 24px rgba(13, 110, 253, 0.2);
   /* Softer blue glow */
 }
 
-body.light-mode .project-card .card-body {
+.ad-light .ad-project-card .card-body {
   background-color: #fafafa;
   color: #212529;
 }
 
-body.light-mode .project-card .card-text {
+.ad-light .ad-project-card .card-text {
   color: #495057;
 }
 
-body.light-mode .project-card .card-title {
+.ad-light .ad-project-card .card-title {
   color: #0d6efd;
 }
 
-body.light-mode .underline {
+.ad-light .ad-underline {
   background-color: #0d6efd !important;
 }
-body.light-mode .fw-bold {
+.ad-light .fw-bold {
   color:#0d6efd !important;
 }
 
 
 
 /*****************************************************************************************/
-.projects-section-title {
+.ad-projects-section-title {
   color: white; /* Or your preferred theme color */
   text-transform: none;
   letter-spacing: 2px;
@@ -607,7 +607,7 @@ body.light-mode .fw-bold {
 
 /* Add this to the end of your CSS file */
 @media (max-width: 480px) {
-  .projects-section-title {
+  .ad-projects-section-title {
     /* Use a fixed smaller size to ensure it fits on one line */
     font-size: 1.8rem !important; 
     letter-spacing: 1px !important;
@@ -617,7 +617,7 @@ body.light-mode .fw-bold {
 /*******************************************************************************************/
 /* --- NEW CAROUSEL EXTRA CSS --- */
 
-.project-carousel-container {
+.ad-project-carousel-container {
   padding: 20px 0;
   position: relative;
 }
@@ -631,7 +631,7 @@ body.light-mode .fw-bold {
 /* Controls Wrapper (Arrow - Dots - Arrow) */
 /* --- THE CREATIVE MAGNETIC DASH --- */
 
-.video-controls-wrapper {
+.ad-video-controls-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -647,25 +647,25 @@ body.light-mode .fw-bold {
 }
 
 /* Nav Arrows with a "hover-lift" */
-.video-prev, .video-next {
+.ad-video-prev, .ad-video-next {
   color: #888;
   cursor: pointer;
   font-size: 1.2rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.video-prev:hover { transform: translateX(-4px); color: #0dcaf0; }
-.video-next:hover { transform: translateX(4px); color: #0dcaf0; }
+.ad-video-prev:hover { transform: translateX(-4px); color: #0dcaf0; }
+.ad-video-next:hover { transform: translateX(4px); color: #0dcaf0; }
 
 /* The Pagination Layout */
-.video-pagination {
+.ad-video-pagination {
   display: flex;
   align-items: center;
   gap: 8px;
   width: auto !important;
 }
 
-.video-pagination .swiper-pagination-bullet {
+.ad-video-pagination .swiper-pagination-bullet {
   width: 8px;
   height: 4px;
   background: rgba(255, 255, 255, 0.1);
@@ -676,7 +676,7 @@ body.light-mode .fw-bold {
 }
 
 /* THE CREATIVE PART: The Active "Magnetic" Bar */
-.video-pagination .swiper-pagination-bullet-active {
+.ad-video-pagination .swiper-pagination-bullet-active {
   background: linear-gradient(90deg, #0dcaf0, #0d6efd);
   width: 32px; /* Stretches the bar */
   box-shadow: 0 0 15px rgba(13, 202, 240, 0.3);
@@ -684,17 +684,17 @@ body.light-mode .fw-bold {
 }
 
 /* Light Mode Refinement */
-body.light-mode .video-controls-wrapper {
+.ad-light .ad-video-controls-wrapper {
   background: rgba(0, 0, 0, 0.03);
   border-color: rgba(0, 0, 0, 0.05);
 }
 
-body.light-mode .video-pagination .swiper-pagination-bullet-active {
+.ad-light .ad-video-pagination .swiper-pagination-bullet-active {
   background: linear-gradient(90deg, #0d6efd, #0b5ed7);
 }
 
 /* To ensure images don't stretch weirdly in the carousel */
-.project-card .card-img-top {
+.ad-project-card .card-img-top {
   width: 100%;
   height: 200px;
   object-fit: cover;

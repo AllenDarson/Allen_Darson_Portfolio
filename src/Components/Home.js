@@ -1,3 +1,6 @@
+import { useLayoutEffect } from 'react';
+import { flushSync } from 'react-dom';
+import { Col, Container, Nav, Navbar, Row } from 'react-bootstrap';
 import React, { useEffect, useState } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -6,19 +9,34 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { PiHandPeaceDuotone } from 'react-icons/pi';
 import { AiOutlineHome } from 'react-icons/ai';
 import { FaUserTie, FaGraduationCap, FaListCheck, FaPaperPlane } from 'react-icons/fa6';
-import { GrInstagram } from 'react-icons/gr';
+// import { GrInstagram } from 'react-icons/gr';
 import { SiWhatsapp } from 'react-icons/si';
 import { IoLogoGithub } from 'react-icons/io';
 import { CiLinkedin } from 'react-icons/ci';
 import { LiaFileDownloadSolid } from 'react-icons/lia';
 
+import Desk from './Desk';
+import initMotion from './motion';
+
 const Home = () => {
+  useEffect(() => initMotion(), []); // design effects
+
   const [darkMode, setDarkMode] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const toggleDarkMode = () => setDarkMode(prev => !prev);
+  const toggleDarkMode = (e) => {
+    const flip = () => flushSync(() => setDarkMode(prev => !prev));
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    const r = e.currentTarget.getBoundingClientRect();
+    document.documentElement.style.setProperty('--vx', `${r.left + r.width / 2}px`);
+    document.documentElement.style.setProperty('--vy', `${r.top + r.height / 2}px`);
+    document.startViewTransition(flip);
+  };
 
-  useEffect(() => {
-    document.body.classList.toggle('light-mode', !darkMode);
+  useLayoutEffect(() => {
+    document.documentElement.classList.add('ad-page');
+    document.body.classList.add('ad-body');
+    document.documentElement.classList.toggle('ad-light', !darkMode);
   }, [darkMode]);
 
   useEffect(() => {
@@ -31,7 +49,7 @@ const Home = () => {
   }, []);
 
   const [index, setIndex] = useState(0);
-  const roles = ["Fullstack Developer", "Python Developer", "SQL Developer"];
+  const roles = ["Network Engineer", "IT Support Engineer", "Network Support Engineer", "Junior Network Engineer"];
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -43,51 +61,50 @@ const Home = () => {
   return (
     <div>
       {/* Navbar */}
-      <nav className="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
-        <div className="container d-flex align-items-center justify-content-between">
-          <a className="navbar-brand fw-bold fs-4" href="#home">Allen Darson C</a>
+      <Navbar expand="lg" variant="dark" fixed="top" expanded={menuOpen} onToggle={setMenuOpen} className="shadow-sm">
+        <Container className="d-flex align-items-center justify-content-between">
+          <Navbar.Brand className="fw-bold fs-4" href="#home">Allen Darson C</Navbar.Brand>
           <div className="d-flex align-items-center d-lg-none">
-            <button className="theme-toggle-icon me-2" onClick={toggleDarkMode}>
+            <button className="ad-theme-toggle-icon me-2" onClick={toggleDarkMode}>
               {darkMode ? '🌙' : '☀️'}
             </button>
-            <button className="navbar-toggler p-0 border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-              <input type="checkbox" id="checkbox" className="d-none" />
-              <label htmlFor="checkbox" className="toggle mb-0">
-                <div className="bars" id="bar1"></div>
-                <div className="bars" id="bar2"></div>
-                <div className="bars" id="bar3"></div>
-              </label>
-            </button>
+            <Navbar.Toggle aria-controls="navbarNav" aria-expanded={menuOpen} className="p-0 border-0">
+              <span className="ad-toggle mb-0">
+                <span className="ad-bars" id="bar1"></span>
+                <span className="ad-bars" id="bar2"></span>
+                <span className="ad-bars" id="bar3"></span>
+              </span>
+            </Navbar.Toggle>
           </div>
-          <div className="collapse navbar-collapse justify-content-end" id="navbarNav">
-            <ul className="navbar-nav">
-              <li className="nav-item mx-2"><a className="nav-link" href="#home"><AiOutlineHome /> Home</a></li>
-              <li className="nav-item mx-2"><a className="nav-link" href="#about"><FaUserTie /> About</a></li>
-              <li className="nav-item mx-2"><a className="nav-link" href="#skills"><FaGraduationCap /> Skills</a></li>
-              <li className="nav-item mx-2"><a className="nav-link" href="#projects"><FaListCheck /> Projects</a></li>
-              <li className="nav-item mx-2"><a className="nav-link" href="#contact-section"><FaPaperPlane /> Contact</a></li>
-            </ul>
-            <button className="theme-toggle-icon ms-lg-3 d-none d-lg-inline-block" onClick={toggleDarkMode}>
+          <Navbar.Collapse className="justify-content-end" id="navbarNav">
+            <Nav as="ul">
+              <Nav.Item as="li" className="mx-2"><Nav.Link href="#home"><AiOutlineHome /> Home</Nav.Link></Nav.Item>
+              <Nav.Item as="li" className="mx-2"><Nav.Link href="#about"><FaUserTie /> About</Nav.Link></Nav.Item>
+              <Nav.Item as="li" className="mx-2"><Nav.Link href="#skills"><FaGraduationCap /> Skills</Nav.Link></Nav.Item>
+              <Nav.Item as="li" className="mx-2"><Nav.Link href="#projects"><FaListCheck /> Projects</Nav.Link></Nav.Item>
+              <Nav.Item as="li" className="mx-2"><Nav.Link href="#contact-section"><FaPaperPlane /> Contact</Nav.Link></Nav.Item>
+            </Nav>
+            <button className="ad-theme-toggle-icon ms-lg-3 d-none d-lg-inline-block" onClick={toggleDarkMode}>
               {darkMode ? '🌙' : '☀️'}
             </button>
-          </div>
-        </div>
-      </nav>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar>
 
       {/* Hero Section */}
-      <section className="hero-section" id="home">
+      <section className="ad-hero-section" id="home">
         {/* HERO STAR LAYERS REMOVED FROM HERE */}
 
-        <div className="container">
-          <div className="hero-card row g-4 align-items-center" data-aos="zoom-in">
-            <div className="col-md-6">
+        <Container >
+          <Row className="ad-hero-card g-4 align-items-center" data-aos="zoom-in">
+            <Col md={6} >
               <h1 className="display-5 fw-bold mb-3">
-                <span className="wave">👋🏻</span> <span className="highlight">Hi, I'm <span className="highlight">Allen Darson</span></span>
+                <span className="ad-wave">👋🏻</span> <span className="ad-highlight">Hi, I'm <span className="ad-highlight">Allen Darson</span></span>
               </h1>
 
-              <div className="reveal-wrapper mb-4">
-                <span className="static-text me-2">A</span>
-                <div className="role-container">
+              <div className="ad-reveal-wrapper mb-4">
+                <span className="ad-static-text me-2">Future</span>
+                <div className="ad-role-container">
                   <AnimatePresence mode="wait">
                     <motion.h2
                       key={roles[index]}
@@ -95,7 +112,7 @@ const Home = () => {
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: "-100%", opacity: 0 }}
                       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                      className="reveal-role fw-bold"
+                      className="ad-reveal-role fw-bold"
                       style={{ width: 'fit-content' }}
                     >
                       {roles[index]}
@@ -105,13 +122,13 @@ const Home = () => {
               </div>
 
               <p className="lead mb-4">
-                A passionate <strong>Python Developer</strong>, <strong>Fullstack Developer</strong>, and <strong>SQL Developer</strong> skilled in Python, SQL, Django, Flask, and React.
+                <strong>Aspiring Network Engineer | IT Support.</strong> Web developer moving into networking, currently pursuing <strong>CompTIA Network+ N10-009</strong>.
               </p>
 
               <motion.a
                 href={resumeFile}
-                download="Allen_Darson_Resume_personal.pdf"
-                className="btn-github resume-btn"
+                download="Allen_Darson_C_Network_Engineer_Resume.pdf"
+                className="ad-btn-github ad-resume-btn"
                 whileHover={{ scale: 1.05 }}
                 style={{ textDecoration: 'none' }}
               >
@@ -119,26 +136,20 @@ const Home = () => {
                 <span>Download Resume</span>
               </motion.a>
 
-              <div className="mt-4 fs-4 social-icon d-flex gap-3">
-                <a href="https://www.linkedin.com/in/allen-darson-c-53b6b4217" className="icon-balloon linkedin" target="_blank" rel="noreferrer"><CiLinkedin /></a>
-                <a href="https://wa.me/+918760961525" className="icon-balloon whatsapp" target="_blank" rel="noreferrer"><SiWhatsapp /></a>
-                <a href="https://instagram.com" className="icon-balloon instagram" target="_blank" rel="noreferrer"><GrInstagram /></a>
-                <a href="https://github.com/AllenDarson" className="icon-balloon github" target="_blank" rel="noreferrer"><IoLogoGithub /></a>
+              <div className="mt-4 fs-4 ad-social-icon d-flex gap-3">
+                <a href="https://www.linkedin.com/in/allen-darson-c-53b6b4217" className="ad-icon-balloon ad-linkedin" target="_blank" rel="noreferrer"><CiLinkedin /></a>
+                <a href="https://wa.me/+918760961525" className="ad-icon-balloon ad-whatsapp" target="_blank" rel="noreferrer"><SiWhatsapp /></a>
+                {/* Instagram: remove this comment wrapper to restore
+                <a href="https://instagram.com" className="ad-icon-balloon ad-instagram" target="_blank" rel="noreferrer"><GrInstagram /></a> */}
+                <a href="https://github.com/AllenDarson" className="ad-icon-balloon ad-github" target="_blank" rel="noreferrer"><IoLogoGithub /></a>
               </div>
-            </div>
+            </Col>
 
-            <div className="col-md-6 text-center">
-              <div className="profile-image-container">
-                <img
-                  src="/portfolio-Photoroom.jpg"
-                  alt="Allen Darson"
-                  className="img-fluid rounded-circle shadow"
-                  style={{ width: '280px', height: '280px', objectFit: 'cover' }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+            <Col md={6} className="text-center">
+              <Desk />
+            </Col>
+          </Row>
+        </Container>
       </section>
     </div>
   );

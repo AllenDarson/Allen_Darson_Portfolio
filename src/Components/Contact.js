@@ -76,46 +76,46 @@
 //                     viewport={{ once: true }}
 //                     className="text-center mb-5"
 //                 >
-//                     <h1 className="display-4 fw-bold contact-title">Connect With Us</h1>
-//                     <p className="contact-subtitle">Feel free to reach out for new projects, ideas, or collaborations.</p>
-//                     <div className="underline mx-auto mb-4"></div>
+//                     <h1 className="display-4 fw-bold ad-contact-title">Connect With Us</h1>
+//                     <p className="ad-contact-subtitle">Feel free to reach out for new projects, ideas, or collaborations.</p>
+//                     <div className="ad-underline mx-auto mb-4"></div>
 //                 </motion.div>
 
 //                 <Row className="justify-content-center">
 //                     <Col lg={6} className="mb-4" data-aos="fade-up">
-//                         <div className="p-4 glass-card contact-form-container">
+//                         <div className="p-4 ad-glass-card ad-contact-form-container">
 //                             <Form onSubmit={handleSubmit}>
 //                                 <Row>
 //                                     <Col md={6}>
 //                                         <Form.Group className="mb-3" controlId="formFirstName">
-//                                             <Form.Control type="text" placeholder="First Name" className="contact-input" value={formData.firstName} onChange={handleChange} />
+//                                             <Form.Control type="text" placeholder="First Name" className="ad-contact-input" value={formData.firstName} onChange={handleChange} />
 //                                         </Form.Group>
 //                                     </Col>
 //                                     <Col md={6}>
 //                                         <Form.Group className="mb-3" controlId="formLastName">
-//                                             <Form.Control type="text" placeholder="Last Name" className="contact-input" value={formData.lastName} onChange={handleChange} />
+//                                             <Form.Control type="text" placeholder="Last Name" className="ad-contact-input" value={formData.lastName} onChange={handleChange} />
 //                                         </Form.Group>
 //                                     </Col>
 //                                 </Row>
 //                                 <Row>
 //                                     <Col md={6}>
 //                                         <Form.Group className="mb-3" controlId="formEmail">
-//                                             <Form.Control type="email" placeholder="Email Address" className="contact-input" required value={formData.email} onChange={handleChange} />
+//                                             <Form.Control type="email" placeholder="Email Address" className="ad-contact-input" required value={formData.email} onChange={handleChange} />
 //                                         </Form.Group>
 //                                     </Col>
 //                                     <Col md={6}>
 //                                         <Form.Group className="mb-3" controlId="formTelephone">
-//                                             <Form.Control type="tel" placeholder="Phone " className="contact-input" value={formData.telephone} onChange={handleChange} />
+//                                             <Form.Control type="tel" placeholder="Phone " className="ad-contact-input" value={formData.telephone} onChange={handleChange} />
 //                                         </Form.Group>
 //                                     </Col>
 //                                 </Row>
 //                                 <Form.Group className="mb-4" controlId="formComments">
-//                                     <Form.Control as="textarea" rows={4} placeholder="Your Message" className="contact-input" value={formData.comments} onChange={handleChange} />
+//                                     <Form.Control as="textarea" rows={4} placeholder="Your Message" className="ad-contact-input" value={formData.comments} onChange={handleChange} />
 //                                 </Form.Group>
 //                                 <div className="d-grid">
-//                                     <Button type="submit" className="contact-submit-btn">
-//                                         <span className="btn-text">Send Message</span>
-//                                         <div className="btn-icon"><FaEnvelope /></div>
+//                                     <Button type="submit" className="ad-contact-submit-btn">
+//                                         <span className="ad-btn-text">Send Message</span>
+//                                         <div className="ad-btn-icon"><FaEnvelope /></div>
 //                                     </Button>
 //                                 </div>
 //                             </Form>
@@ -123,36 +123,36 @@
 //                     </Col>
 
 //                     <Col lg={4} data-aos="fade-up" data-aos-delay="200">
-//                         <div className="p-4 glass-card contact-info-container">
-//                             <div className="info-row" onClick={() => copyToClipboard("+918760961525", "Phone")}>
-//                                 <div className="info-icon"><FaPhone /></div>
-//                                 <div className="info-content">
+//                         <div className="p-4 ad-glass-card ad-contact-info-container">
+//                             <div className="ad-info-row" onClick={() => copyToClipboard("+918760961525", "Phone")}>
+//                                 <div className="ad-info-icon"><FaPhone /></div>
+//                                 <div className="ad-info-content">
 //                                     <h6>Phone</h6>
-//                                     <p>+91-8760961525 <FaCopy className="copy-small" /></p>
+//                                     <p>+91-8760961525 <FaCopy className="ad-copy-small" /></p>
 //                                 </div>
 //                             </div>
-//                             <div className="info-row" onClick={() => copyToClipboard("allendarson27@gmail.com", "Email")}>
-//                                 <div className="info-icon"><FaEnvelope /></div>
-//                                 <div className="info-content">
+//                             <div className="ad-info-row" onClick={() => copyToClipboard("allendarson27@gmail.com", "Email")}>
+//                                 <div className="ad-info-icon"><FaEnvelope /></div>
+//                                 <div className="ad-info-content">
 //                                     <h6>Email</h6>
-//                                     <p>allendarson27@gmail.com <FaCopy className="copy-small" /></p>
+//                                     <p>allendarson27@gmail.com <FaCopy className="ad-copy-small" /></p>
 //                                 </div>
 //                             </div>
-//                             <div className="info-row">
-//                                 <div className="info-icon"><FaMapMarkerAlt /></div>
-//                                 <div className="info-content">
+//                             <div className="ad-info-row">
+//                                 <div className="ad-info-icon"><FaMapMarkerAlt /></div>
+//                                 <div className="ad-info-content">
 //                                     <h6>Location</h6>
 //                                     <p>No.69 Lalbahadur Nagar, Masakalipalaiyam </p>
 //                                     <p>Road, Peelamedu,Coimbatore, India</p>
 //                                 </div>
 //                             </div>
-//                             <hr className="divider" />
-//                             <h6 className="follow-text">Follow Me</h6>
-//                             <div className="social-grid">
-//                                 <a href="#fb" className="social-btn"><FaFacebookF /></a>
-//                                 <a href="https://wa.me/+918760961525" className="social-btn"><FaWhatsapp /></a>
-//                                 <a href="https://linkedin.com" className="social-btn"><FaLinkedinIn /></a>
-//                                 <a href="https://github.com" className="social-btn"><FaGithub /></a>
+//                             <hr className="ad-divider" />
+//                             <h6 className="ad-follow-text">Follow Me</h6>
+//                             <div className="ad-social-grid">
+//                                 <a href="#fb" className="ad-social-btn"><FaFacebookF /></a>
+//                                 <a href="https://wa.me/+918760961525" className="ad-social-btn"><FaWhatsapp /></a>
+//                                 <a href="https://linkedin.com" className="ad-social-btn"><FaLinkedinIn /></a>
+//                                 <a href="https://github.com" className="ad-social-btn"><FaGithub /></a>
 //                             </div>
 //                         </div>
 //                     </Col>
@@ -253,13 +253,21 @@ const Contact = () => {
             const result = await response.json();
             if (result.success) {
                 Swal.fire({
-                    icon: 'success',
                     title: 'Message Delivered!',
-                    text: 'Thank you! Expect a response within 24–48 hours.',
+                    html: `<div class="ad-send" aria-hidden="true">
+                        <span class="ad-send-ring"></span><span class="ad-send-ring"></span>
+                        <span class="ad-send-mail"><i></i></span>
+                        <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="M15 27l8 8 15-17" /></svg>
+                    </div>
+                    <p>Thank you! Expect a response within 24–48 hours.</p>
+                    <code>Reply from allen: packet received, 0% loss</code>`,
                     timer: 5000,
-                    background: '#1a1a1a',
-                    color: '#fff',
-                    showConfirmButton: false
+                    timerProgressBar: true,
+                    showConfirmButton: false,
+                    showCloseButton: true,
+                    customClass: { popup: 'ad-sent' },
+                    showClass: { popup: 'ad-sent-in' },
+                    hideClass: { popup: 'ad-sent-out' }
                 });
                 setFormData({ firstName: '', lastName: '', email: '', telephone: '', comments: '' });
             } else { throw new Error(); }
@@ -278,53 +286,53 @@ const Contact = () => {
         <section id="contact-section">
             {/* STAR BACKGROUND REMOVED FROM HERE */}
 
-            <Container className="contact-container-relative">
+            <Container className="ad-contact-container-relative">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="text-center mb-5"
                 >
-                    <h1 className="display-4 fw-bold contact-title">Connect With Me</h1>
-                    <p className="contact-subtitle">I'm currently open to new opportunities and collaborations.</p>
+                    <h1 className="display-4 fw-bold ad-contact-title">Connect With Me</h1>
+                    <p className="ad-contact-subtitle">Open to Network Support, IT Support and Junior Network Engineer roles.</p>
                 </motion.div>
 
                 <Row className="justify-content-center">
                     <Col lg={6} className="mb-4" data-aos="fade-up">
-                        <div className="p-4 glass-card">
+                        <div className="p-4 ad-glass-card">
                             <Form onSubmit={handleSubmit}>
                                 <input type="checkbox" name="botcheck" style={{ display: "none" }} />
                                 <Row>
                                     <Col md={6}>
                                         <Form.Group className="mb-3" controlId="formFirstName">
-                                            <Form.Control type="text" placeholder="First Name" className="contact-input" value={formData.firstName} onChange={handleChange} />
+                                            <Form.Control type="text" placeholder="First Name" className="ad-contact-input" value={formData.firstName} onChange={handleChange} />
                                         </Form.Group>
                                     </Col>
                                     <Col md={6}>
                                         <Form.Group className="mb-3" controlId="formLastName">
-                                            <Form.Control type="text" placeholder="Last Name" className="contact-input" value={formData.lastName} onChange={handleChange} />
+                                            <Form.Control type="text" placeholder="Last Name" className="ad-contact-input" value={formData.lastName} onChange={handleChange} />
                                         </Form.Group>
                                     </Col>
                                 </Row>
                                 <Row>
                                     <Col md={6}>
                                         <Form.Group className="mb-3" controlId="formEmail">
-                                            <Form.Control type="email" placeholder="Email Address" className="contact-input" required value={formData.email} onChange={handleChange} />
+                                            <Form.Control type="email" placeholder="Email Address" className="ad-contact-input" required value={formData.email} onChange={handleChange} />
                                         </Form.Group>
                                     </Col>
                                     <Col md={6}>
                                         <Form.Group className="mb-3" controlId="formTelephone">
-                                            <Form.Control type="tel" placeholder="Phone Number" className="contact-input" value={formData.telephone} onChange={handleChange} />
+                                            <Form.Control type="tel" placeholder="Phone Number" className="ad-contact-input" value={formData.telephone} onChange={handleChange} />
                                         </Form.Group>
                                     </Col>
                                 </Row>
                                 <Form.Group className="mb-4" controlId="formComments">
-                                    <Form.Control as="textarea" rows={4} placeholder="Tell me about your project..." className="contact-input" value={formData.comments} onChange={handleChange} />
+                                    <Form.Control as="textarea" rows={4} placeholder="Tell me about your project..." className="ad-contact-input" value={formData.comments} onChange={handleChange} />
                                 </Form.Group>
                                 <div className="d-grid">
-                                    <Button type="submit" className="contact-submit-btn">
-                                        <span className="btn-text">Send Message</span>
-                                        <div className="btn-icon"><FaEnvelope /></div>
+                                    <Button type="submit" className="ad-contact-submit-btn">
+                                        <span className="ad-btn-text">Send Message</span>
+                                        <div className="ad-btn-icon"><FaEnvelope /></div>
                                     </Button>
                                 </div>
                             </Form>
@@ -332,34 +340,34 @@ const Contact = () => {
                     </Col>
 
                     <Col lg={4} data-aos="fade-up" data-aos-delay="200">
-                        <div className="p-4 glass-card">
-                            <div className="info-row" onClick={() => copyToClipboard("+918760961525", "Phone")}>
-                                <div className="info-icon"><FaPhone /></div>
-                                <div className="info-content">
+                        <div className="p-4 ad-glass-card">
+                            <div className="ad-info-row" onClick={() => copyToClipboard("+918760961525", "Phone")}>
+                                <div className="ad-info-icon"><FaPhone /></div>
+                                <div className="ad-info-content">
                                     <h6>Phone</h6>
-                                    <p>+91-8760961525 <FaCopy className="copy-small" /></p>
+                                    <p>+91-8760961525 <FaCopy className="ad-copy-small" /></p>
                                 </div>
                             </div>
-                            <div className="info-row" onClick={() => copyToClipboard("allendarson27@gmail.com", "Email")}>
-                                <div className="info-icon"><FaEnvelope /></div>
-                                <div className="info-content">
+                            <div className="ad-info-row" onClick={() => copyToClipboard("allendarson27@gmail.com", "Email")}>
+                                <div className="ad-info-icon"><FaEnvelope /></div>
+                                <div className="ad-info-content">
                                     <h6>Email</h6>
-                                    <p>allendarson27@gmail.com <FaCopy className="copy-small" /></p>
+                                    <p>allendarson27@gmail.com <FaCopy className="ad-copy-small" /></p>
                                 </div>
                             </div>
-                            <div className="info-row">
-                                <div className="info-icon"><FaMapMarkerAlt /></div>
-                                <div className="info-content">
+                            <div className="ad-info-row">
+                                <div className="ad-info-icon"><FaMapMarkerAlt /></div>
+                                <div className="ad-info-content">
                                     <h6>Location</h6>
                                     <p>Coimbatore, India</p>
                                 </div>
                             </div>
-                            <hr className="divider" />
-                            <h6 className="follow-text">Social Profiles</h6>
-                            <div className="social-grid">
-                                <a href="https://wa.me/+918760961525" target="_blank" rel="noreferrer" className="social-btn"><FaWhatsapp /></a>
-                                <a href="https://www.linkedin.com/in/allen-darson-c-53b6b4217" target="_blank" rel="noreferrer" className="social-btn"><FaLinkedinIn /></a>
-                                <a href="https://github.com/AllenDarson" target="_blank" rel="noreferrer" className="social-btn"><FaGithub /></a>
+                            <hr className="ad-divider" />
+                            <h6 className="ad-follow-text">Social Profiles</h6>
+                            <div className="ad-social-grid">
+                                <a href="https://wa.me/+918760961525" target="_blank" rel="noreferrer" className="ad-social-btn"><FaWhatsapp /></a>
+                                <a href="https://www.linkedin.com/in/allen-darson-c-53b6b4217" target="_blank" rel="noreferrer" className="ad-social-btn"><FaLinkedinIn /></a>
+                                <a href="https://github.com/AllenDarson" target="_blank" rel="noreferrer" className="ad-social-btn"><FaGithub /></a>
                             </div>
                         </div>
                     </Col>

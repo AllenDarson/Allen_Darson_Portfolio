@@ -1,0 +1,49 @@
+/* whole photo inside the box */
+.ad-page .ad-desk .ad-frame{--z:0px;top:3%;height:72%;width:50%;aspect-ratio:auto;padding:8px;box-sizing:border-box}
+.ad-page .ad-desk .ad-frame img{display:block;width:100%!important;height:100%!important;max-width:100%;object-fit:contain!important;object-position:center!important;border-radius:10px!important;transform:none!important}
+@media (max-width:767px){.ad-page .ad-desk .ad-frame{left:9%;width:82%;height:72%}}
+
+/* water glass: social icons and back-to-top, matching the navbar */
+.ad-page.ad-page .ad-icon-balloon,.ad-page.ad-page .ad-footer-icon-btn,.ad-page.ad-page .ad-icon-balloon.ad-whatsapp,.ad-page.ad-page .scroll-to-top{color:var(--ink)!important;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 55%,rgba(125,211,252,.28))!important;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px) saturate(180%);-webkit-backdrop-filter:blur(10px) saturate(180%);box-shadow:inset 0 1px 2px rgba(255,255,255,.8),inset 0 -4px 8px rgba(125,211,252,.5),0 8px 18px rgba(2,8,23,.25)}
+.ad-page.ad-page.ad-light .ad-icon-balloon,.ad-page.ad-page.ad-light .ad-footer-icon-btn,.ad-page.ad-page.ad-light .scroll-to-top{background:linear-gradient(180deg,#fff,rgba(226,232,240,.6) 55%,rgba(147,197,253,.55))!important;border-color:rgba(15,23,42,.12)}
+.ad-page.ad-page .ad-icon-balloon::after,.ad-page.ad-page .scroll-to-top::after{content:'';position:absolute;left:20%;top:8%;width:42%;height:22%;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none}
+.ad-page .ad-icon-balloon{position:relative}
+
+/* back to top: liquid drop with scroll-progress ring */
+.ad-page.ad-page .scroll-to-top{width:58px;height:58px;border-radius:50%}
+.ad-page .scroll-to-top svg{color:var(--accent)!important;animation:ad-lift 1.6s ease-in-out infinite}
+@keyframes ad-lift{50%{translate:0 -5px}}
+@property --sp{syntax:'<percentage>';initial-value:0%;inherits:false}
+@supports (animation-timeline:scroll()){
+ .ad-page .scroll-to-top::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--accent) var(--sp),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 90%,#000 91%);mask:radial-gradient(closest-side,transparent 90%,#000 91%);animation:ad-ring-fill linear;animation-timeline:scroll(root)}
+}
+@keyframes ad-ring-fill{to{--sp:100%}}
+
+/* featured projects in 3D */
+.ad-page #projects .mySwiper{perspective:1400px}
+.ad-page #projects .ad-project-card{transform-style:preserve-3d}
+.ad-page #projects .ad-project-card img{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.ad-page #projects .swiper-slide-active .ad-project-card img{transform:scale(1.06)}
+.ad-page #projects .swiper-slide-active .ad-project-card{animation:ad-hover 5s ease-in-out infinite}
+.ad-page #projects .swiper-slide-active .ad-card-title,.ad-page #projects .swiper-slide-active h4,.ad-page #projects .swiper-slide-active p,.ad-page #projects .swiper-slide-active a{animation:ad-pop .7s cubic-bezier(.16,1,.3,1) backwards}
+.ad-page #projects .swiper-slide-active p{animation-delay:.1s}.ad-page #projects .swiper-slide-active a{animation-delay:.2s}
+@keyframes ad-hover{50%{translate:0 -10px}}
+@keyframes ad-pop{from{opacity:0;translate:0 24px;rotate:x -60deg}}
+
+/* text colours, day and night */
+.ad-page.ad-page.ad-light{--ink:#1e293b;--muted:#475569;--accent:#0a58ca;--panel:#f8fafc;--line:#e2e8f0}
+.ad-page.ad-page .ad-body #about :is(p,li,h3,h4,h5,h6,label),.ad-page.ad-page .ad-body #projects :is(p,h3,h4,h5),.ad-page.ad-page .ad-body #contact-section :is(p,li,h3,h4,h5,h6,label),.ad-page.ad-page .ad-body footer :is(p,li,h5,h6,a),.ad-page.ad-page .ad-body .ad-hero-card :is(h1,p){color:var(--ink)!important}
+.ad-page.ad-page .ad-body :is(#about,#projects,#contact-section,footer) :is(.text-muted,small){color:var(--muted)!important}
+.ad-page.ad-page .ad-body .form-control{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.ad-page .ad-body .form-control::placeholder{color:var(--muted)}
+.ad-page.ad-page.ad-light #projects .ad-project-card{background:#fff!important;border-color:#cbd5e1!important;color:var(--ink)}
+.ad-page.ad-light #projects .ad-project-card::before{background-color:#e2e8f0}
+
+/* smoothness */
+.ad-page.ad-page .navbar{backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%)}
+.ad-page .ad-skill-icon-wrapper,.ad-page .ad-pl-core{filter:none}
+.ad-off :is(.ad-slot,.ad-core,.ad-screen i,.ad-obj,.ad-glow,.ad-rack span,.ad-rack u,.ad-ports i,.ad-router s,.ad-cables path,.ad-net svg,.ad-net svg *,.ad-project-card),.ad-off .ad-core::before,.ad-off .ad-rack span::before{animation-play-state:paused!important}
+@media (max-width:767px){
+ .ad-page.ad-page .ad-icon-balloon,.ad-page.ad-page .ad-footer-icon-btn{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .ad-page .ad-cables{display:none}
+}
