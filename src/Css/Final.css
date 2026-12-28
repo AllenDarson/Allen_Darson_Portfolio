@@ -15,7 +15,7 @@
 @keyframes ad-lift{50%{translate:0 -5px}}
 @property --sp{syntax:'<percentage>';initial-value:0%;inherits:false}
 @supports (animation-timeline:scroll()){
- .ad-page .scroll-to-top::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--accent) var(--sp),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 90%,#000 91%);mask:radial-gradient(closest-side,transparent 90%,#000 91%);animation:ad-ring-fill linear;animation-timeline:scroll(root)}
+ .ad-page .scroll-to-top::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--accent) var(--sp),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 90%,#000 91%);mask:radial-gradient(closest-side,transparent 90%,#000 91%);animation-name:ad-ring-fill;animation-duration:auto;animation-delay:0s;animation-timing-function:linear;animation-iteration-count:1;animation-direction:normal;animation-fill-mode:none;animation-timeline:scroll(root)}
 }
 @keyframes ad-ring-fill{to{--sp:100%}}
 

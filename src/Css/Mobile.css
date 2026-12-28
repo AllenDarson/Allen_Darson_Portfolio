@@ -38,7 +38,7 @@
 /* 3D card entrance as you scroll on touch sizes */
 @supports (animation-timeline:view()){
  @media (max-width:991px){
-  .ad-page .ad-mile>*,.ad-page #skills .ad-hud,.ad-page #about .col-md-8>*{animation:ad-card-in linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  .ad-page .ad-mile>*,.ad-page #skills .ad-hud,.ad-page #about .col-md-8>*{animation-name:ad-card-in;animation-duration:auto;animation-delay:0s;animation-timing-function:linear;animation-iteration-count:1;animation-direction:normal;animation-fill-mode:both;animation-timeline:view();animation-range:entry 0% entry 90%}
  }
 }
 @keyframes ad-card-in{from{opacity:.2;translate:0 44px;rotate:x -35deg;scale:.92}}
@@ -52,12 +52,10 @@
  .ad-page .ad-deck-edu .ad-journey{margin-top:0}
  .ad-page .ad-deck-about .ad-net .ad-pc{fill:var(--bg)}
  @supports (animation-timeline:view()) and (timeline-scope:--a){
-  .ad-page .ad-deck-edu{view-timeline:--ad-edu block;animation:ad-deck-in linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
-  .ad-page .ad-deck-about{animation:ad-deck-back linear both;animation-timeline:--ad-edu;animation-range:entry 0% entry 100%}
+  .ad-page .ad-deck-edu{view-timeline:--ad-edu block;animation-name:ad-deck-in;animation-duration:auto;animation-delay:0s;animation-timing-function:linear;animation-iteration-count:1;animation-direction:normal;animation-fill-mode:both;animation-timeline:view();animation-range:entry 0% entry 100%}
  }
 }
 @keyframes ad-deck-in{from{transform:perspective(1800px) translateY(60px) rotateX(9deg) scale(.94)}to{transform:none}}
-@keyframes ad-deck-back{to{transform:perspective(1800px) translateY(-24px) rotateX(-9deg) scale(.9);opacity:.35}}
 
 /* phones: footer line centred */
 @media (max-width:767px){

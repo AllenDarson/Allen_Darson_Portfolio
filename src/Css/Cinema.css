@@ -20,11 +20,9 @@
 
 /* scroll-linked 3D: follows the scroll in both directions */
 @supports (animation-timeline:view()){
- .ad-page .ad-hero-section>.container{animation:ad-leave linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
- .ad-page .ad-net,.ad-page .ad-orbit,.ad-page #projects .mySwiper,.ad-page footer .container{animation:ad-arrive linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
- .ad-page .ad-hud{animation:ad-side linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+ .ad-page .ad-net,.ad-page .ad-orbit,.ad-page #projects .mySwiper,.ad-page footer .container{animation-name:ad-arrive;animation-duration:auto;animation-delay:0s;animation-timing-function:linear;animation-iteration-count:1;animation-direction:normal;animation-fill-mode:both;animation-timeline:view();animation-range:entry 0% cover 35%}
+ .ad-page .ad-hud{animation-name:ad-side;animation-duration:auto;animation-delay:0s;animation-timing-function:linear;animation-iteration-count:1;animation-direction:normal;animation-fill-mode:both;animation-timeline:view();animation-range:entry 0% cover 35%}
 }
-@keyframes ad-leave{to{scale:.82;translate:0 90px;rotate:x 22deg;opacity:.15}}
 @keyframes ad-arrive{from{scale:.7;translate:0 90px;rotate:y -35deg}}
 @keyframes ad-side{from{translate:-70px 0;rotate:y 45deg}}
 

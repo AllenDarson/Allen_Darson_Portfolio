@@ -51,6 +51,6 @@
 ::-webkit-scrollbar-thumb{border-radius:12px;border:2px solid #0b1020;background:linear-gradient(#22d3ee,#6366f1,#22d3ee)}
 ::-webkit-scrollbar-thumb:hover{background:#67e8f9}
 @supports (animation-timeline:scroll()){
- .ad-body::after{content:'';position:fixed;left:0;top:0;width:100%;height:3px;z-index:9999;background:linear-gradient(90deg,#22d3ee,#6366f1);transform-origin:left;animation:ad-progress linear;animation-timeline:scroll(root)}
+ .ad-body::after{content:'';position:fixed;left:0;top:0;width:100%;height:3px;z-index:9999;background:linear-gradient(90deg,#22d3ee,#6366f1);transform-origin:left;animation-name:ad-progress;animation-duration:auto;animation-delay:0s;animation-timing-function:linear;animation-iteration-count:1;animation-direction:normal;animation-fill-mode:none;animation-timeline:scroll(root)}
 }
 @keyframes ad-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
