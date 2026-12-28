@@ -7,6 +7,7 @@ import './Css/Cinema.css';
 import './Css/Final.css';
 import './Css/Polish.css';
 import './Css/Extra.css';
+import './Css/Mobile.css';
 import { FaArrowUp } from "react-icons/fa";
 
 import Home from './Components/Home';
@@ -36,7 +37,7 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 3000); // time for the preloader sequence
+    }, 2200); // time for the preloader sequence
     return () => clearTimeout(timer);
   }, []);
 

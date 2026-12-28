@@ -1,0 +1,120 @@
+/* tablet and phone only: desktop is untouched */
+@media (max-width:991px){
+ /* hero stacks, desk centred */
+ .ad-page .ad-hero-section .row>*{width:100%;flex:0 0 100%;max-width:100%}
+ .ad-page .ad-hero-card .ad-desk{max-width:560px;margin:24px auto 0}
+
+ /* rotating role: always fully visible */
+ .ad-page .ad-reveal-wrapper{flex-direction:column;align-items:flex-start;height:auto;gap:2px}
+ .ad-page .ad-role-container{width:100%;height:auto;min-height:2.6em;padding:0;font-size:clamp(1.05rem,5.2vw,1.75rem)}
+ .ad-page.ad-page .ad-reveal-role{font-size:1em!important;white-space:normal;line-height:1.25!important;text-align:left}
+ .ad-page .ad-static-text{font-size:clamp(1rem,4.6vw,1.5rem)}
+
+ /* education + experience: one column, stacking cards */
+ .ad-page .ad-journey{grid-template-columns:1fr;gap:24px;margin-top:32px}
+ .ad-page .ad-journey-side{position:static}
+ .ad-page .ad-journey-count{display:none}
+ .ad-page .ad-journey-list{margin:0;border:0;perspective:none}
+ .ad-page .ad-journey .ad-mile{position:sticky;top:var(--stick,84px);padding:18px;margin-bottom:28px;border-radius:22px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:0 -10px 28px rgba(2,8,23,.35)}
+ .ad-page .ad-journey .ad-mile-media{position:static;order:0;width:60px;height:60px;margin-bottom:12px;transform:none}
+ .ad-page .ad-journey .ad-mile .ad-mile-card{padding:0;border:0;background:none;box-shadow:none;transform:none}
+
+ /* skills: stacking holographic panels */
+ .ad-page #skills,.ad-page #skills .container{overflow:visible}
+ .ad-page #skills .row>div{position:sticky;top:var(--stick,84px)}
+ .ad-page #skills .ad-stage{grid-template-columns:1fr;gap:8px;padding:18px 12px 64px;border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:0 -10px 28px rgba(2,8,23,.35)}
+ .ad-page #skills .ad-stage.ad-flip .ad-hud{order:0}
+ .ad-page #skills .ad-orbit{--r:min(140px,30vw);height:240px}
+ .ad-page #skills .ad-slot{background:var(--bg)}
+}
+
+/* headings on phones: whole words on one line */
+@media (max-width:767px){
+ .ad-page.ad-page .ad-body #about .ad-about-wrapper>div>h2,.ad-page.ad-page .ad-body #skills h1,.ad-page.ad-page .ad-body .ad-projects-section-title,.ad-page.ad-page .ad-body .ad-contact-title{font-size:min(7.2vw,2rem)!important;flex-wrap:nowrap!important;white-space:nowrap;text-align:center;letter-spacing:-.02em}
+ .ad-page.ad-page .ad-body .ad-journey-side h2{font-size:min(7vw,1.9rem)!important;text-align:left}
+ .ad-page .ad-about-wrapper{padding-left:0;padding-right:0}
+}
+
+/* 3D card entrance as you scroll on touch sizes */
+@supports (animation-timeline:view()){
+ @media (max-width:991px){
+  .ad-page .ad-mile>*,.ad-page #skills .ad-hud,.ad-page #about .col-md-8>*{animation:ad-card-in linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+ }
+}
+@keyframes ad-card-in{from{opacity:.2;translate:0 44px;rotate:x -35deg;scale:.92}}
+
+/* desktop: About and Education as a two-card 3D stack */
+@media (min-width:992px){
+ .ad-page .ad-about-wrapper{timeline-scope:--ad-edu}
+ .ad-page .ad-deck-about,.ad-page .ad-deck-edu{border-radius:32px;border:1px solid var(--line);background:var(--panel);padding:32px 40px;transform-origin:50% 0}
+ .ad-page .ad-deck-about{position:sticky;top:var(--stick,84px);z-index:1}
+ .ad-page .ad-deck-edu{position:relative;z-index:2;margin-top:12vh;border-top:3px solid var(--accent);box-shadow:0 -30px 60px rgba(2,8,23,.45)}
+ .ad-page .ad-deck-edu .ad-journey{margin-top:0}
+ .ad-page .ad-deck-about .ad-net .ad-pc{fill:var(--bg)}
+ @supports (animation-timeline:view()) and (timeline-scope:--a){
+  .ad-page .ad-deck-edu{view-timeline:--ad-edu block;animation:ad-deck-in linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .ad-page .ad-deck-about{animation:ad-deck-back linear both;animation-timeline:--ad-edu;animation-range:entry 0% entry 100%}
+ }
+}
+@keyframes ad-deck-in{from{transform:perspective(1800px) translateY(60px) rotateX(9deg) scale(.94)}to{transform:none}}
+@keyframes ad-deck-back{to{transform:perspective(1800px) translateY(-24px) rotateX(-9deg) scale(.9);opacity:.35}}
+
+/* phones: footer line centred */
+@media (max-width:767px){
+ .ad-page .ad-body footer .ad-footer-tagline{text-align:center;margin-inline:auto}
+}
+
+/* About + Education cards: mild iOS water glass, static gradients only (no blur, no loop) */
+@media (min-width:992px){
+ .ad-page.ad-page .ad-deck-about,.ad-page.ad-page .ad-deck-edu{background:radial-gradient(120% 60% at 12% 0%,rgba(255,255,255,.10),transparent 55%),radial-gradient(80% 50% at 92% 100%,rgba(125,211,252,.09),transparent 70%),linear-gradient(#0a0a0c,#0a0a0c);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 1px rgba(125,211,252,.3),0 -24px 50px rgba(0,0,0,.35)}
+ .ad-page.ad-page.ad-light .ad-deck-about,.ad-page.ad-page.ad-light .ad-deck-edu{background:radial-gradient(120% 60% at 12% 0%,#fff,transparent 60%),radial-gradient(80% 50% at 92% 100%,rgba(147,197,253,.20),transparent 70%),linear-gradient(#f7f9fc,#f7f9fc);border-color:rgba(15,23,42,.09);box-shadow:inset 0 1px 1px #fff,0 -20px 44px rgba(15,23,42,.10)}
+}
+
+/* preloader exit: 3D gates swing open and the site arrives from depth */
+.ad-pl.ad-pl-out{perspective:1200px}
+.ad-pl .ad-pl-door{top:0;bottom:0;height:100%;width:50.2%;left:0;right:auto;transform-origin:left center}
+.ad-pl .ad-pl-door+.ad-pl-door{top:0;left:auto;right:0;transform-origin:right center}
+.ad-pl.ad-pl-out .ad-pl-door{animation:ad-gate-left 1.15s cubic-bezier(.7,0,.2,1) forwards!important}
+.ad-pl.ad-pl-out .ad-pl-door+.ad-pl-door{animation-name:ad-gate-right!important}
+@keyframes ad-gate-left{to{transform:rotateY(-105deg);opacity:0}}
+@keyframes ad-gate-right{to{transform:rotateY(105deg);opacity:0}}
+.ad-page .main-content.visible{animation:none}
+.ad-page .main-content.visible #home{animation:ad-arrive-site 1.4s .1s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes ad-arrive-site{from{opacity:0;transform:perspective(1400px) translateZ(-600px) rotateX(16deg)}}
+.ad-page .main-content.visible .navbar{animation:ad-nav-drop .9s .5s cubic-bezier(.34,1.45,.64,1) backwards}
+@keyframes ad-nav-drop{from{opacity:0;translate:0 -90px}}
+
+/* cinematic entry: globe charges, warp tunnel, welcome, flash, gates open */
+.ad-warp,.ad-flash,.ad-welcome{position:absolute;pointer-events:none;opacity:0}
+.ad-warp{inset:0;display:grid;place-items:center;perspective:700px;transform-style:preserve-3d;opacity:1}
+.ad-warp i{grid-area:1/1;width:min(70vmin,460px);aspect-ratio:1;border-radius:18%;border:2px solid #22d3ee;box-shadow:0 0 18px rgba(34,211,238,.6);opacity:0}
+.ad-warp i:nth-child(even){border-color:#818cf8}
+.ad-flash{inset:0;background:radial-gradient(circle,#fff,#67e8f9 25%,transparent 65%)}
+.ad-pl .ad-welcome{left:0;right:0;top:50%;margin:-40px auto 0;max-width:none;text-align:center;font:700 clamp(1.8rem,7vw,3.5rem)/1.2 'Inter',sans-serif;color:#fff}
+.ad-welcome small{display:block;font:600 .8rem ui-monospace,monospace;letter-spacing:.3em;color:#7ef9c0}
+.ad-pl.ad-pl-out .ad-pl-count{--pc:100}
+.ad-pl.ad-pl-out .ad-pl-core{animation:ad-charge .6s cubic-bezier(.6,-.3,.8,.4) forwards!important}
+@keyframes ad-charge{to{opacity:0;transform:translateZ(700px) rotateY(35deg)}}
+.ad-pl.ad-pl-out .ad-warp i{animation:ad-warp .9s calc(.15s + var(--n)*.07s) cubic-bezier(.5,0,.9,.5) both!important}
+@keyframes ad-warp{0%{opacity:0;transform:translateZ(-1800px) rotate(0)}30%{opacity:1}100%{opacity:0;transform:translateZ(620px) rotate(calc(var(--n)*22deg + 45deg))}}
+.ad-pl.ad-pl-out .ad-welcome{animation:ad-welcome 1.1s .45s cubic-bezier(.16,1,.3,1) both!important}
+@keyframes ad-welcome{0%{opacity:0;transform:perspective(800px) translateZ(-900px) rotateX(60deg)}35%,70%{opacity:1;transform:perspective(800px) translateZ(0)}100%{opacity:0;transform:perspective(800px) translateZ(420px)}}
+.ad-pl.ad-pl-out .ad-flash{animation:ad-flash .7s 1.3s ease-out both!important}
+@keyframes ad-flash{0%{opacity:0;transform:scale(.2)}35%{opacity:.85}100%{opacity:0;transform:scale(2.2)}}
+.ad-pl.ad-pl-out .ad-pl-door{animation-delay:1.45s!important;animation-duration:.95s!important;animation-fill-mode:both!important}
+
+/* the site waits for the gates before it flies in */
+.ad-page .main-content.visible #home{animation-delay:1.45s}
+.ad-page .main-content.visible .navbar{animation-delay:1.9s}
+.ad-page .main-content.visible .ad-scene{animation-delay:1.45s}
+.ad-page .main-content.visible .ad-scene .ad-obj{--d:1.75s}
+.ad-page .main-content.visible .ad-scene .ad-monitor{--d:1.95s}
+.ad-page .main-content.visible .ad-scene .ad-rack{--d:2.15s}
+.ad-page .main-content.visible .ad-scene .ad-router{--d:2.35s}
+.ad-page .main-content.visible .ad-hero-card :is(h1,h2,p,a){animation-delay:1.8s}
+
+/* shorter loading: everything finishes inside 2.2s */
+.ad-pl .ad-pl-bar i{animation-duration:1.9s}
+.ad-pl .ad-pl-count{animation-duration:1.9s}
+.ad-pl .ad-pl-log li:not(:last-child){animation:ad-log .35s var(--d) both,ad-gone .1s calc(var(--d) + .4s) forwards}
+.ad-pl .ad-pl-log li:last-child{animation-duration:.35s}

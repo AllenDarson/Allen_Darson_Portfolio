@@ -49,6 +49,7 @@ const About = () => {
 
       <Container  style={{ position: 'relative', zIndex: 3 }}>
         <div className="ad-about-wrapper">
+          <div className="ad-deck-about">
           {/* Header */}
           <div style={{ overflow: 'hidden', padding: '10px 0' }}>
             <motion.h2
@@ -141,6 +142,9 @@ const About = () => {
           </Row>
 
           {/* Education Timeline */}
+          </div>
+
+          <div className="ad-deck-edu">
           <div className="ad-journey">
             <div className="ad-journey-side">
               <small>MY JOURNEY</small>
@@ -247,6 +251,7 @@ const About = () => {
               </div>
 
             </div>
+          </div>
           </div>
         </div>
       </Container>

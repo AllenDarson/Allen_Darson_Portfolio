@@ -127,7 +127,7 @@ const Home = () => {
 
               <motion.a
                 href={resumeFile}
-                download="Allen_Darson_C_Network_Engineer_Resume.pdf"
+                download="Allen_Darson_Resume_personal.pdf"
                 className="ad-btn-github ad-resume-btn"
                 whileHover={{ scale: 1.05 }}
                 style={{ textDecoration: 'none' }}

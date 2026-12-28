@@ -88,3 +88,12 @@
 .ad-tag small::before{content:'';display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:#22c55e}
 @media (max-width:1199px){.ad-tag{right:18px;padding:2px 5px}}
 @media (max-width:767px),(pointer:coarse){.ad-ruler{right:2px;width:8px}.ad-ticks{right:3px}.ad-stop{right:1px;width:6px;height:6px;margin-top:-3px}.ad-stop::before,.ad-stop.ad-on::before{width:6px;height:6px}.ad-now::after{right:2px;width:4px}}
+
+/* subtle link activity: packet trail, node ping, live status light */
+.ad-now::before{content:'';position:absolute;right:5px;top:-34px;width:2px;height:34px;border-radius:2px;background:linear-gradient(transparent,var(--accent))}
+.ad-stop.ad-on::after{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);animation:ad-node 1.8s ease-out infinite}
+@keyframes ad-node{from{transform:scale(1);opacity:.9}to{transform:scale(2.8);opacity:0}}
+.ad-tag{transition:transform .35s cubic-bezier(.34,1.45,.64,1),border-color .3s}
+.ad-ruler:hover .ad-tag{transform:translateX(-4px) scale(1.06);border-color:var(--accent)}
+.ad-tag small::before{animation:ad-blink 1.4s steps(2) infinite}
+@media (max-width:767px),(pointer:coarse){.ad-now::before{right:3px;height:22px;top:-22px}}

@@ -182,7 +182,18 @@ export default function initMotion() {
   ruler.addEventListener('pointerdown', drag);
   ruler.addEventListener('pointermove', drag);
 
+  // stacked cards on phones and tablets: a tall card scrolls fully before it sticks
+  const CARDS = '.ad-mile, #skills .row > div, .ad-deck-about';
+  const stack = () => document.querySelectorAll(CARDS).forEach(el => {
+    const n = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.setProperty('--stick', `${Math.min(84 + n * 10, window.innerHeight - el.offsetHeight - 12)}px`);
+  });
+  const fit = new ResizeObserver(stack);
+  document.querySelectorAll(CARDS).forEach(el => fit.observe(el));
+  window.addEventListener('resize', stack);
+
   return () => {
+    fit.disconnect(); window.removeEventListener('resize', stack);
     ruler.remove(); sizes.disconnect(); cancelAnimationFrame(tick);
     window.removeEventListener('scroll', queue);
     document.documentElement.classList.remove('ad-has-ruler');
