@@ -8,6 +8,7 @@ import './Css/Final.css';
 import './Css/Polish.css';
 import './Css/Extra.css';
 import './Css/Mobile.css';
+import './Css/Hero.css';
 import { FaArrowUp } from "react-icons/fa";
 
 import Home from './Components/Home';

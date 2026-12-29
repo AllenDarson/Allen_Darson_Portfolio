@@ -1,0 +1,60 @@
+/* first section: the original layout inside a cinematic glowing frame */
+.ad-page.ad-page .ad-hero-section{display:block;min-height:100svh;padding:96px 0 40px;overflow:hidden;position:relative}
+.ad-screenframe{position:relative;padding:2px;border-radius:30px;overflow:hidden;isolation:isolate;background:rgba(34,211,238,.28);box-shadow:0 0 26px rgba(34,211,238,.4),0 0 80px rgba(99,102,241,.3)}
+.ad-light .ad-screenframe{box-shadow:0 0 20px rgba(14,165,233,.3),0 24px 60px rgba(15,23,42,.14)}
+.ad-screenframe::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;background:conic-gradient(transparent 0 20%,#22d3ee 32%,#fff 36%,#6366f1 46%,transparent 58% 70%,#34d399 85%,transparent 96%);animation:ad-orbit-glow 7s linear infinite}
+@keyframes ad-orbit-glow{to{transform:rotate(360deg)}}
+.ad-screenbody{position:relative;overflow:hidden;border-radius:28px;padding:40px 28px;min-height:calc(100svh - 140px);display:grid;align-content:center;background:radial-gradient(55% 75% at 76% 55%,rgba(255,160,60,.22),transparent 70%),radial-gradient(60% 60% at 10% 0%,rgba(34,211,238,.14),transparent 70%),#04060d}
+.ad-light .ad-screenbody{background:radial-gradient(55% 75% at 76% 55%,rgba(255,196,90,.32),transparent 70%),radial-gradient(60% 60% at 10% 0%,rgba(56,189,248,.18),transparent 70%),#fff}
+.ad-page .ad-screenbody>.ad-hero-card{margin:0;width:100%;position:relative;z-index:1}
+
+/* film lighting: a slow projector beam and an opening shutter */
+.ad-screenbody::before{content:'';position:absolute;top:-20%;left:45%;width:36%;height:140%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(125,211,252,.11),transparent);transform-origin:50% 0;animation:ad-beam 9s ease-in-out infinite alternate}
+@keyframes ad-beam{from{transform:rotate(28deg)}to{transform:rotate(-22deg)}}
+.ad-off .ad-screenframe::before,.ad-off .ad-screenbody::before{animation-play-state:paused}
+@media (max-width:767px){.ad-screenframe{border-radius:22px}.ad-screenbody{border-radius:20px;padding:24px 8px}}
+
+/* rotating title: every letter stays visible at any width */
+.ad-page .ad-hero-card .ad-reveal-wrapper{flex-direction:column;align-items:flex-start;height:auto;gap:2px}
+.ad-page .ad-hero-card .ad-role-container{width:100%;height:auto;min-height:2.6em;padding:0;font-size:clamp(1.05rem,2.3vw,1.9rem)}
+.ad-page.ad-page .ad-hero-card .ad-reveal-role{font-size:1em!important;line-height:1.3!important;white-space:normal;max-width:100%;text-align:left;margin:0}
+@media (max-width:991px){.ad-page .ad-hero-card .ad-role-container{font-size:clamp(1.05rem,5vw,1.75rem)}}
+
+/* 3D depth: slow camera drift, floor shadow and rim light */
+.ad-page .ad-desk{position:relative}
+.ad-page .ad-desk::after{content:'';position:absolute;left:6%;right:6%;bottom:-2%;height:11%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(34,211,238,.35),transparent)}
+.ad-page .main-content.visible .ad-scene{animation:ad-camera 2.4s 1.45s cubic-bezier(.16,1,.3,1) backwards,ad-drift 7s 3.9s ease-in-out infinite alternate}
+@keyframes ad-drift{25%{rotate:y -6deg}75%{rotate:y 6deg}}
+.ad-page .ad-off .ad-scene{animation-play-state:paused}
+.ad-page .ad-desk .ad-frame,.ad-page .ad-desk .ad-monitor{outline:1px solid rgba(165,243,252,.35);outline-offset:3px}
+
+/* fit on every screen, including short laptops */
+@media (min-width:992px){.ad-page .ad-hero-card .ad-desk{max-width:min(100%,calc((100svh - 240px)*4/3))}}
+@media (max-width:991px){.ad-screenbody{min-height:0}.ad-page .ad-hero-card .ad-desk{max-width:min(100%,560px)}}
+
+/* rotating title: never held back by the page-intro animation */
+.ad-page .main-content.visible .ad-hero-card .ad-reveal-role{animation:none}
+
+/* compact: no forced full-screen height, tighter spacing */
+.ad-page.ad-page .ad-hero-section{min-height:0;padding:82px 0 20px}
+.ad-page .ad-screenbody{min-height:0;padding:28px 28px}
+.ad-page .ad-hero-card h1{margin-bottom:8px!important}
+.ad-page .ad-hero-card .ad-reveal-wrapper{margin-bottom:12px!important}
+.ad-page .ad-hero-card .ad-role-container{min-height:1.4em}
+.ad-page .ad-hero-card p.lead{margin-bottom:16px!important}
+.ad-page .ad-hero-card .ad-social-icon{margin-top:16px!important}
+@media (max-width:767px){.ad-page .ad-screenbody{padding:20px 8px}.ad-page .ad-hero-card .ad-role-container{min-height:2.6em}}
+
+/* true-to-life hardware: static shading only, so no extra animation cost */
+/* rack: brushed steel, 1U units with vents and pull handles */
+.ad-page .ad-desk .ad-rack{background:linear-gradient(90deg,#9aa3b2,#4b5261 7%,#1b1f29 14%,#11141c 86%,#4b5261 93%,#8b93a3);border:1px solid #6b7280;border-radius:4px}
+.ad-page .ad-rack span{border:1px solid #4b5563;background:repeating-linear-gradient(90deg,transparent 0 2px,#05070b 2px 4px) 72% 50%/42% 55% no-repeat,linear-gradient(#3a414f,#181c25 45%,#0b0e14);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 3px #000}
+.ad-page .ad-rack span::after{content:'';position:absolute;right:5%;top:20%;width:3px;height:60%;border-radius:2px;background:linear-gradient(#e5e7eb,#6b7280)}
+/* router: matte casing, glossy top edge, port strip */
+.ad-page .ad-desk .ad-router{background:linear-gradient(180deg,#5b6372 0,#2a303c 18%,#12151d 60%,#07090d);border:1px solid #4b5563;border-bottom:2px solid #22d3ee;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 16px rgba(0,0,0,.55)}
+.ad-page .ad-router::before{background:linear-gradient(90deg,#4b5563,#9ca3af 50%,#4b5563)}
+.ad-page .ad-router em{background:linear-gradient(90deg,#05070b,#6b7280 45%,#0b0e14);border-radius:6px 6px 2px 2px}
+.ad-page .ad-ports{padding:2px 3px;background:#020305;border-radius:3px;box-shadow:inset 0 1px 3px #000}
+/* monitor: thin metal bezel with glass reflection */
+.ad-page .ad-desk .ad-monitor{border-color:#171b24}
+.ad-page .ad-screen{height:100%;box-sizing:border-box;background:linear-gradient(118deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 32%,transparent 33%),radial-gradient(120% 100% at 50% 0,#0b2233,#03070d)}

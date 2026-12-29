@@ -54,7 +54,7 @@ const Home = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % roles.length);
-    }, 4000);
+    }, 3400);
     return () => clearInterval(timer);
   }, [roles.length]);
 
@@ -96,7 +96,9 @@ const Home = () => {
         {/* HERO STAR LAYERS REMOVED FROM HERE */}
 
         <Container >
-          <Row className="ad-hero-card g-4 align-items-center" data-aos="zoom-in">
+          <div className="ad-screenframe">
+          <div className="ad-screenbody">
+          <Row className="ad-hero-card g-4 align-items-center">
             <Col md={6} >
               <h1 className="display-5 fw-bold mb-3">
                 <span className="ad-wave">👋🏻</span> <span className="ad-highlight">Hi, I'm <span className="ad-highlight">Allen Darson</span></span>
@@ -111,7 +113,7 @@ const Home = () => {
                       initial={{ y: "100%", opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: "-100%", opacity: 0 }}
-                      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                       className="ad-reveal-role fw-bold"
                       style={{ width: 'fit-content' }}
                     >
@@ -149,6 +151,8 @@ const Home = () => {
               <Desk />
             </Col>
           </Row>
+          </div>
+          </div>
         </Container>
       </section>
     </div>
