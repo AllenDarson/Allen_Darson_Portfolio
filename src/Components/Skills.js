@@ -1,4 +1,4 @@
-import { FaBootstrap, FaCloud, FaCode, FaCss3Alt, FaCubes, FaDatabase, FaEthernet, FaFileWord, FaGitAlt, FaGithub, FaGlobe, FaHtml5, FaJsSquare, FaLayerGroup, FaNetworkWired, FaPlug, FaPython, FaServer, FaTools, FaWifi } from "react-icons/fa";
+import { FaBootstrap, FaCloud, FaCode, FaCss3Alt, FaCubes, FaDatabase, FaEthernet, FaFileWord, FaGitAlt, FaGithub, FaGlobe, FaHtml5, FaJsSquare, FaLayerGroup, FaNetworkWired, FaPlug, FaPython, FaServer, FaTools, FaWifi, FaProjectDiagram } from "react-icons/fa";
 import React, { useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import AOS from "aos";
@@ -70,6 +70,7 @@ const Skills = () => {
       skills: [
         { name: "SQL", icon: <FaDatabase className="ad-net-icon" /> },
         { name: "MySQL", icon: <FaServer className="ad-net-icon" /> },
+        { name: "Packet Tracer", icon: <FaProjectDiagram className="ad-net-icon" /> },
         { name: "VS Code", icon: <FaCode className="ad-net-icon" /> },
         { name: "Git", icon: <FaGitAlt className="ad-net-icon" /> },
         { name: "GitHub", icon: <FaGithub className="ad-net-icon" /> },

@@ -58,3 +58,13 @@
 /* monitor: thin metal bezel with glass reflection */
 .ad-page .ad-desk .ad-monitor{border-color:#171b24}
 .ad-page .ad-screen{height:100%;box-sizing:border-box;background:linear-gradient(118deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 32%,transparent 33%),radial-gradient(120% 100% at 50% 0,#0b2233,#03070d)}
+
+/* phones: photo on top, devices on their own row with breathing space */
+@media (max-width:767px){
+ .ad-page.ad-page .ad-hero-card .ad-desk{aspect-ratio:2/3;margin-top:20px}
+ .ad-page.ad-page .ad-desk .ad-frame{left:9%;width:82%;top:0;height:58%}
+ .ad-page.ad-page .ad-desk .ad-monitor{left:2%;top:auto;bottom:9%;width:46%;height:17%}
+ .ad-page.ad-page .ad-desk .ad-rack{left:54%;bottom:8%;width:14%;height:19%}
+ .ad-page.ad-page .ad-desk .ad-router{right:3%;bottom:9%;width:22%;height:7%}
+ .ad-page .ad-desk .ad-router s{display:none}
+}

@@ -80,6 +80,19 @@ export default function initMotion() {
 
   // "book" transition for in-page links
   let timers = [];
+  // one study note per section
+  const NOTES = {
+    home: ['Switch vs Router', ['Switch: Layer 2', 'Forwards frames by MAC', 'Router: Layer 3', 'Forwards packets by IP', 'VLANs split broadcasts'], 'Switches connect, routers direct.'],
+    about: ['Private IPv4', ['10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', 'Loopback 127.0.0.0/8', 'APIPA 169.254.0.0/16'], 'A 169.254 address means no DHCP reply.'],
+    skills: ['OSI Model', ['7  Application', '6  Presentation', '5  Session', '4  Transport', '3  Network', '2  Data Link', '1  Physical'], 'Troubleshoot from Layer 1 up.'],
+    projects: ['Common Ports', ['22  SSH', '53  DNS', '67/68  DHCP', '80  HTTP', '443  HTTPS'], 'Ports tell services apart.'],
+    'contact-section': ['TCP Handshake', ['1  SYN  →', '2  ←  SYN-ACK', '3  ACK  →', 'Connection established'], 'Say hello, I will reply with an ACK.'],
+  };
+  const notePage = hash => {
+    const [title, rows, tip] = NOTES[hash.slice(1)] || NOTES.home;
+    return `<small>FIELD NOTE</small><h6>${title}</h6><ul>`
+      + rows.map((r, i) => `<li style="--i:${i}">${r}</li>`).join('') + `</ul><p>${tip}</p>`;
+  };
   const openBook = e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || calm || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -91,14 +104,23 @@ export default function initMotion() {
     const cover = document.createElement('div');
     cover.className = 'ad-cover';
     // rings, a tome with fanning pages, then a dive into the section
-    cover.innerHTML = '<i class="ad-halo"></i><i class="ad-halo"></i><div class="ad-tome"><i class="ad-back"></i>'
-      + [3, 2, 1, 0].map(n => `<i class="ad-leaf" style="--n:${n}"></i>`).join('')
-      + '<div class="ad-front"><small>OPENING</small><b></b></div></div>';
-    cover.querySelector('b').textContent = hash.slice(1).replace('-section', '');
+    // hardback with spine, page block, bending pages and a two-sided cover
+    const strip = n => (n ? `<i class="ad-seg">${strip(n - 1)}</i>` : '');
+    cover.innerHTML = '<i class="ad-halo"></i><i class="ad-halo"></i><div class="ad-bk">'
+      + '<div class="ad-bk-back"></div><div class="ad-bk-block">' + notePage(hash) + '</div>'
+      + [0, 1, 2].map(n => `<div class="ad-page3d" style="--n:${n}">${strip(5)}</div>`).join('')
+      + '<div class="ad-bk-cover"><div class="ad-face"><small>NETWORK FIELD GUIDE</small><b></b><em>Allen Darson C</em></div><div class="ad-face ad-inside"></div></div>'
+      + '<div class="ad-bk-spine"></div></div>';
+    cover.querySelectorAll('.ad-face b').forEach(el => { el.textContent = hash.slice(1).replace('-section', ''); });
+    // tap to skip
+    cover.addEventListener('click', () => {
+      timers.forEach(clearTimeout); cover.remove();
+      target.scrollIntoView({ behavior: 'instant' }); window.history.pushState(null, '', hash);
+    });
     document.body.appendChild(cover);
     timers = [
-      setTimeout(() => { target.scrollIntoView({ behavior: 'instant' }); window.history.pushState(null, '', hash); }, 700),
-      setTimeout(() => cover.remove(), 1550),
+      setTimeout(() => { target.scrollIntoView({ behavior: 'instant' }); window.history.pushState(null, '', hash); }, 1300),
+      setTimeout(() => cover.remove(), 3000),
     ];
   };
   document.addEventListener('click', openBook);
